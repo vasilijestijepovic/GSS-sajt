@@ -44,8 +44,8 @@ jobs:
             if(!$b){ "NEMA $rx"; return }; "klik $($b.Current.Name)"; $b.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }
           function Shot($n){ Start-Sleep 3; $i=New-Object Drawing.Bitmap 1280,800; $g=[Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\slike\$n-$env:J.png"); $g.Dispose();$i.Dispose() }
           Shot 'start'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
-          foreach($i in 1..3){ Click '^(Sačuvaj sve|Back up all)'; Start-Sleep 7; Fill $i }
-          Shot 'pocetna'; Click '^(Kopije|Backups)'; Shot 'kopije'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
+          foreach($i in 1..3){ Click '^(Sačuvaj sve|Back up all)'; Start-Sleep 3; Click '^(Sačuvaj izabrane|Back up selected)'; Start-Sleep 9; Shot "posle$i"; Fill $i }
+          Click '^(Igre|Games)$'; Start-Sleep 2; Click '^(Početna|Home)$'; Shot 'pocetna'; Click '^(Kopije|Backups)'; Shot 'kopije'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
           Click '^(Igre|Games)'; Shot 'igre'
           Get-ChildItem "$data\Snapshots" -Recurse -File | Measure-Object | ForEach-Object Count
           Stop-Process -Id $p.Id -Force; Stop-Transcript; Copy-Item slike.log slike\
