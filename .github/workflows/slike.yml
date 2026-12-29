@@ -4,7 +4,7 @@ on:
   push:
     branches: [slike-programa]
 permissions:
-  contents: read
+  contents: write # slike se vracaju kao grana ovog repozitorijuma
 jobs:
   slike:
     runs-on: windows-2025
@@ -19,7 +19,7 @@ jobs:
     steps:
       - shell: pwsh
         run: |
-          $ErrorActionPreference='Stop'
+          $ErrorActionPreference='Stop'; Start-Transcript slike.log | Out-Null
           try{Set-DisplayResolution -Width 1920 -Height 1080 -Force}catch{"rezolucija: $_"}
           try{Set-TimeZone 'Central European Standard Time'}catch{}
           Invoke-WebRequest "https://github.com/vasilijestijepovic/GSS-izdanja/releases/download/v$env:V/GameSaveSafe-Setup-$env:V-x64.exe" -OutFile s.exe
@@ -48,7 +48,11 @@ jobs:
           Shot 'pocetna'; Click '^(Kopije|Backups)'; Shot 'kopije'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
           Click '^(Igre|Games)'; Shot 'igre'
           Get-ChildItem "$data\Snapshots" -Recurse -File | Measure-Object | ForEach-Object Count
-          Stop-Process -Id $p.Id -Force
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "slike-${{ matrix.jezik }}", path: slike }
+          Stop-Process -Id $p.Id -Force; Stop-Transcript; Copy-Item slike.log slike\
+      - if: always()
+        shell: pwsh
+        env: { T: "${{ github.token }}" }
+        run: |
+          cd slike; git init -q; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A; git commit -qm "slike $env:J"
+          git push -q -f "https://x-access-token:$env:T@github.com/$env:GITHUB_REPOSITORY" HEAD:refs/heads/slike-$env:J
