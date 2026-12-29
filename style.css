@@ -23,7 +23,7 @@ nav svg,.btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:r
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#12070fe6,#12070fcc 32%,#12070f00 56%),linear-gradient(#12070f00 80%,#12070f)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:24px;min-height:min(720px,92vh);padding-top:120px}
 .hero .say{align-self:center;padding-bottom:110px;display:grid;gap:22px;justify-items:start}
-.hero .say p{font-size:20px;max-width:34ch;color:#ffeadd}.hero small{font-size:15px;color:#f3d4cf}
+.hero .say p{font-size:20px;max-width:34ch;color:#ffeadd}.hero small{max-width:44ch;font-size:15px;color:#f3d4cf}
 .hero .sefko{width:min(380px,100%);justify-self:center;margin-bottom:58px}
 .hero .phone{display:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
