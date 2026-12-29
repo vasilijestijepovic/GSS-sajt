@@ -1,0 +1,54 @@
+name: Slike programa
+# Instalira javnu verziju GSS-a na cist Windows, napravi izmisljene igre i snimi prozor za sajt.
+on:
+  push:
+    branches: [slike-programa]
+permissions:
+  contents: read
+jobs:
+  slike:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        jezik: [sr, en]
+    env:
+      V: 0.65.1
+      J: ${{ matrix.jezik }}
+    steps:
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          try{Set-DisplayResolution -Width 1920 -Height 1080 -Force}catch{"rezolucija: $_"}
+          try{Set-TimeZone 'Central European Standard Time'}catch{}
+          Invoke-WebRequest "https://github.com/vasilijestijepovic/GSS-izdanja/releases/download/v$env:V/GameSaveSafe-Setup-$env:V-x64.exe" -OutFile s.exe
+          $code=(Start-Process .\s.exe -ArgumentList '/S','/ACCEPTEULA' -Wait -PassThru).ExitCode; "instalacija $code"
+          $data="$env:LOCALAPPDATA\GameSaveSafe"; New-Item -ItemType Directory -Force $data,slike | Out-Null
+          $env:J | Set-Content "$data\language.txt"
+          'Polica','off','off','polica','on','toured','simple','','same' | Set-Content "$data\appearance.txt"
+          $names='Moonlit Mine','Starfall Courier','Clockwork Orchard','Harbor of Echoes','Northern Keep','Paper Lanterns'
+          $docs=[Environment]::GetFolderPath('MyDocuments')
+          function Fill($n){ foreach($t in $names){ $d="$docs\My Games\$t\Saves"; New-Item -ItemType Directory -Force $d | Out-Null
+            foreach($f in 'profile.sav','world.sav'){ $b=New-Object byte[] (40000+(Get-Random 90000)); [Random]::new().NextBytes($b); [IO.File]::WriteAllBytes("$d\$f",$b) } } }
+          Fill 0
+          $games=foreach($t in $names){ @{Id=[guid]::NewGuid();Title=$t;Save="$docs\My Games\$t\Saves";Single=$false;SaveOnly=$true} }
+          @{Games=@($games);SmartDiscovery=$false;AutoCheckUpdates=$false;Quiet=$true} | ConvertTo-Json -Depth 5 | Set-Content "$data\library.json"
+          Add-Type -AssemblyName System.Drawing,UIAutomationClient,UIAutomationTypes
+          Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int t,bool r);[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]public static extern bool SetCursorPos(int x,int y);}'
+          $p=Start-Process "$env:LOCALAPPDATA\Programs\GameSaveSafe\GameSaveSafe.exe" -PassThru; Start-Sleep 14; $p.Refresh()
+          [W]::MoveWindow($p.MainWindowHandle,0,0,1280,800,$true); [W]::SetForegroundWindow($p.MainWindowHandle); [W]::SetCursorPos(1900,1060)
+          function Root{ [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle) }
+          function Buttons{ $c=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Button); (Root).FindAll('Descendants',$c) }
+          function Click($rx){ $b=Buttons | Where-Object { ([string]$_.Current.Name) -match $rx } | Select-Object -First 1
+            if(!$b){ "NEMA $rx"; return }; "klik $($b.Current.Name)"; $b.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() }
+          function Shot($n){ Start-Sleep 3; $i=New-Object Drawing.Bitmap 1280,800; $g=[Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\slike\$n-$env:J.png"); $g.Dispose();$i.Dispose() }
+          Shot 'start'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
+          foreach($i in 1..3){ Click '^(Sačuvaj sve|Back up all)'; Start-Sleep 7; Fill $i }
+          Shot 'pocetna'; Click '^(Kopije|Backups)'; Shot 'kopije'; (Buttons | ForEach-Object { $_.Current.Name }) -join ' | '
+          Click '^(Igre|Games)'; Shot 'igre'
+          Get-ChildItem "$data\Snapshots" -Recurse -File | Measure-Object | ForEach-Object Count
+          Stop-Process -Id $p.Id -Force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "slike-${{ matrix.jezik }}", path: slike }
