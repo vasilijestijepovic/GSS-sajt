@@ -5,14 +5,14 @@
   const $ = id => document.getElementById(id);
   // Veličine u GB, pre i posle sabijanja LZX: baza programa CompactGUI, decembar 2026.
   const games = [
-    { name: 'Hollow Knight', img: 'hollow-knight', wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
-    { name: 'Baldur’s Gate 3', img: 'baldurs-gate-3', wall: 'crvena', copies: 6, size: 156.535, archive: 138.584 },
-    { name: 'Subnautica', img: 'subnautica', wall: 'tirkizna', copies: 2, size: 7.099, archive: 3.807 },
-    { name: 'The Witcher 3', img: 'witcher-3', wall: 'crvena', copies: 5, size: 60.552, archive: 57.818 },
-    { name: 'Stardew Valley', img: 'stardew-valley', wall: 'tirkizna', copies: 4, size: 0.847, archive: 0.611 },
-    { name: 'Elden Ring', img: 'elden-ring', wall: 'crvena', copies: 7, size: 59.584, archive: 59.067 },
-    { name: 'Valheim', img: 'valheim', wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
-    { name: 'Skyrim', img: 'skyrim', wall: 'ljubicasta', copies: 5, size: 23.84, archive: 18.875 },
+    { name: 'Hollow Knight', img: 'hollow-knight', steam: 367520, wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
+    { name: 'Baldur’s Gate 3', img: 'baldurs-gate-3', steam: 1086940, wall: 'crvena', copies: 6, size: 156.535, archive: 138.584 },
+    { name: 'Subnautica', img: 'subnautica', steam: 264710, wall: 'tirkizna', copies: 2, size: 7.099, archive: 3.807 },
+    { name: 'The Witcher 3', img: 'witcher-3', steam: 292030, wall: 'crvena', copies: 5, size: 60.552, archive: 57.818 },
+    { name: 'Stardew Valley', img: 'stardew-valley', steam: 413150, wall: 'tirkizna', copies: 4, size: 0.847, archive: 0.611 },
+    { name: 'Elden Ring', img: 'elden-ring', steam: 1245620, wall: 'crvena', copies: 7, size: 59.584, archive: 59.067 },
+    { name: 'Valheim', img: 'valheim', steam: 892970, wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
+    { name: 'Skyrim', img: 'skyrim', steam: 489830, wall: 'ljubicasta', copies: 5, size: 23.84, archive: 18.875 },
   ].map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
   let current = games[0];
 
@@ -58,9 +58,14 @@
     `<button type="button"><img src="${img}omoti/${g.img}.png" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
   [...$('games').children].forEach((b, i) => b.addEventListener('click', () => {
     current = games[i];
+    const row = $('steam'), card = row.children[i];
+    row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
     say('', 'calm');
     draw();
   }));
+  // Zvanični Steam okvir: partner.steamgames.com/doc/marketing/widget
+  $('steam').innerHTML = games.map(g =>
+    `<iframe src="https://store.steampowered.com/widget/${g.steam}/" title="${g.name}, Steam" width="460" height="190" loading="lazy"></iframe>`).join('');
   $('save').addEventListener('click', () => {
     current.copies++;
     current.when = time();
