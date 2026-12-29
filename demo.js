@@ -13,7 +13,14 @@
     { name: 'Elden Ring', img: 'elden-ring', steam: 1245620, wall: 'crvena', copies: 7, size: 59.584, archive: 59.067 },
     { name: 'Valheim', img: 'valheim', steam: 892970, wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
     { name: 'Skyrim', img: 'skyrim', steam: 489830, wall: 'ljubicasta', copies: 5, size: 23.84, archive: 18.875 },
-  ].map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
+  ].map(g => ({ ...g, src: `omoti/${g.img}.png` })).concat([
+    // Prave slike sa slobodnim licencama: slike.html. Bez veličina, jer za ove igre nemamo merenja.
+    ['0 A.D.', '0ad', 'crvena', 4], ['Shattered Pixel Dungeon', 'shattered-pixel-dungeon', 'tirkizna', 2],
+    ['Battle for Wesnoth', 'wesnoth', 'ljubicasta', 6], ['SuperTuxKart', 'supertuxkart', 'crvena', 1],
+    ['SuperTux', 'supertux', 'tirkizna', 3], ['Endless Sky', 'endless-sky', 'ljubicasta', 5],
+    ['Mindustry', 'mindustry', 'crvena', 2], ['OpenTTD', 'openttd', 'tirkizna', 7],
+  ].map(([name, file, wall, copies]) => ({ name, src: `slobodne/${file}.jpg`, wall, copies })))
+    .map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
   let current = games[0];
 
   const plural = n => {
@@ -33,7 +40,8 @@
   function draw() {
     const g = current;
     $('back').src = `${img}banka-${g.wall}.png`;
-    $('space').textContent = g.packed
+    $('space').hidden = $('pack').hidden = !g.size;
+    if (g.size) $('space').textContent = g.packed
       ? (en ? `Packed: ≈ ${size(g.archive)} instead of ${size(g.size)}.` : `Spakovana: ≈ ${size(g.archive)} umesto ${size(g.size)}.`)
       : (en ? `The game takes ${size(g.size)}. Its archive would be ≈ ${size(g.archive)}.` : `Igra zauzima ${size(g.size)}. Arhiva bi imala ≈ ${size(g.archive)}.`);
     $('pack').lastElementChild.textContent = g.packed ? (en ? 'Unpack' : 'Raspakuj') : (en ? 'Pack game' : 'Spakuj igru');
@@ -55,16 +63,16 @@
   }
 
   $('games').innerHTML = games.map(g =>
-    `<button type="button"><img src="${img}omoti/${g.img}.png" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
+    `<button type="button"><img src="${img}${g.src}" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
   [...$('games').children].forEach((b, i) => b.addEventListener('click', () => {
     current = games[i];
     const row = $('steam'), card = row.children[i];
-    row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
+    if (card) row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
     say('', 'calm');
     draw();
   }));
   // Zvanični Steam okvir: partner.steamgames.com/doc/marketing/widget
-  $('steam').innerHTML = games.map(g =>
+  $('steam').innerHTML = games.filter(g => g.steam).map(g =>
     `<iframe src="https://store.steampowered.com/widget/${g.steam}/" title="${g.name}, Steam" width="460" height="190" loading="lazy"></iframe>`).join('');
   $('save').addEventListener('click', () => {
     current.copies++;
