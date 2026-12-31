@@ -6,21 +6,22 @@
   // Veličine u GB, pre i posle sabijanja LZX: baza programa CompactGUI, decembar 2026.
   const games = [
     { name: 'Hollow Knight', img: 'hollow-knight', steam: 367520, wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
-    { name: 'Baldur’s Gate 3', img: 'baldurs-gate-3', steam: 1086940, wall: 'crvena', copies: 6, size: 156.535, archive: 138.584 },
-    { name: 'Subnautica', img: 'subnautica', steam: 264710, wall: 'tirkizna', copies: 2, size: 7.099, archive: 3.807 },
+    { name: 'GTA V', img: 'gta-v', steam: 271590, wall: 'crvena', copies: 4 },
+    { name: 'Minecraft', img: 'minecraft', wall: 'tirkizna', copies: 9 },
     { name: 'The Witcher 3', img: 'witcher-3', steam: 292030, wall: 'crvena', copies: 5, size: 60.552, archive: 57.818 },
-    { name: 'Stardew Valley', img: 'stardew-valley', steam: 413150, wall: 'tirkizna', copies: 4, size: 0.847, archive: 0.611 },
+    { name: 'Red Dead Redemption 2', img: 'red-dead-2', steam: 1174180, wall: 'crvena', copies: 3 },
     { name: 'Elden Ring', img: 'elden-ring', steam: 1245620, wall: 'crvena', copies: 7, size: 59.584, archive: 59.067 },
-    { name: 'Valheim', img: 'valheim', steam: 892970, wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
+    { name: 'Cyberpunk 2077', img: 'cyberpunk-2077', steam: 1091500, wall: 'ljubicasta', copies: 6 },
     { name: 'Skyrim', img: 'skyrim', steam: 489830, wall: 'ljubicasta', copies: 5, size: 23.84, archive: 18.875 },
-  ].map(g => ({ ...g, src: `omoti/${g.img}.png` })).concat([
-    // Prave slike sa slobodnim licencama: slike.html. Bez veličina, jer za ove igre nemamo merenja.
-    ['0 A.D.', '0ad', 'crvena', 4], ['Shattered Pixel Dungeon', 'shattered-pixel-dungeon', 'tirkizna', 2],
-    ['Battle for Wesnoth', 'wesnoth', 'ljubicasta', 6], ['SuperTuxKart', 'supertuxkart', 'crvena', 1],
-    ['SuperTux', 'supertux', 'tirkizna', 3], ['Endless Sky', 'endless-sky', 'ljubicasta', 5],
-    ['Mindustry', 'mindustry', 'crvena', 2], ['OpenTTD', 'openttd', 'tirkizna', 7],
-  ].map(([name, file, wall, copies]) => ({ name, src: `slobodne/${file}.jpg`, wall, copies })))
-    .map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
+    { name: 'Baldur’s Gate 3', img: 'baldurs-gate-3', steam: 1086940, wall: 'crvena', copies: 6, size: 156.535, archive: 138.584 },
+    { name: 'The Sims 4', img: 'sims-4', steam: 1222670, wall: 'tirkizna', copies: 2 },
+    { name: 'Stardew Valley', img: 'stardew-valley', steam: 413150, wall: 'tirkizna', copies: 4, size: 0.847, archive: 0.611 },
+    { name: 'God of War', img: 'god-of-war', steam: 1593500, wall: 'tirkizna', copies: 2 },
+    { name: 'Hogwarts Legacy', img: 'hogwarts-legacy', steam: 990080, wall: 'ljubicasta', copies: 3 },
+    { name: 'Terraria', img: 'terraria', steam: 105600, wall: 'tirkizna', copies: 8 },
+    { name: 'Subnautica', img: 'subnautica', steam: 264710, wall: 'tirkizna', copies: 2, size: 7.099, archive: 3.807 },
+    { name: 'Valheim', img: 'valheim', steam: 892970, wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
+  ].map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
   let current = games[0];
 
   const plural = n => {
@@ -63,7 +64,7 @@
   }
 
   $('games').innerHTML = games.map(g =>
-    `<button type="button"><img src="${img}${g.src}" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
+    `<button type="button"><img src="${img}karikature/${g.img}.jpg" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
   [...$('games').children].forEach((b, i) => b.addEventListener('click', () => {
     current = games[i];
     const row = $('steam'), card = row.children[i];
@@ -98,5 +99,17 @@
     say(en ? 'Undone. You are back where you were.' : 'Poništeno. Sve je kao pre vraćanja.', 'cheer');
     $('restore').focus();
   });
+  // Strelice za red sa igrama i za Steam okvire (miš nema vodoravno pomeranje).
+  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    const el = $(b.dataset.scroll);
+    el.scrollBy({ left: Number(b.dataset.dir) * el.clientWidth * 0.8, behavior: 'smooth' });
+  }));
+  // Klik na karikaturu bira igru u prikazu.
+  document.querySelectorAll('.wall button').forEach((b, i) => b.addEventListener('click', () => {
+    $('games').children[i].click();
+    const row = $('games'), card = row.children[i];
+    row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
+    $('demo').scrollIntoView();
+  }));
   draw();
 }
