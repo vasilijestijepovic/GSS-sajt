@@ -6,7 +6,7 @@
   // Veličine u GB, pre i posle sabijanja LZX: baza programa CompactGUI, decembar 2026.
   const games = [
     { name: 'Hollow Knight', img: 'hollow-knight', steam: 367520, wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
-    { name: 'GTA V', img: 'gta-v', steam: 271590, wall: 'crvena', copies: 4 },
+    { name: 'GTA V', img: 'gta-v', steam: 3240220, wall: 'crvena', copies: 4 },
     { name: 'Minecraft', img: 'minecraft', wall: 'tirkizna', copies: 9 },
     { name: 'The Witcher 3', img: 'witcher-3', steam: 292030, wall: 'crvena', copies: 5, size: 60.552, archive: 57.818 },
     { name: 'Red Dead Redemption 2', img: 'red-dead-2', steam: 1174180, wall: 'crvena', copies: 3 },
@@ -67,14 +67,9 @@
     `<button type="button"><img src="${img}karikature/${g.img}.jpg" width="384" height="480" alt=""><b>${g.name}</b><small></small></button>`).join('');
   [...$('games').children].forEach((b, i) => b.addEventListener('click', () => {
     current = games[i];
-    const row = $('steam'), card = row.children[i];
-    if (card) row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
     say('', 'calm');
     draw();
   }));
-  // Zvanični Steam okvir: partner.steamgames.com/doc/marketing/widget
-  $('steam').innerHTML = games.filter(g => g.steam).map(g =>
-    `<iframe src="https://store.steampowered.com/widget/${g.steam}/" title="${g.name}, Steam" width="460" height="190" loading="lazy"></iframe>`).join('');
   $('save').addEventListener('click', () => {
     current.copies++;
     current.when = time();
@@ -99,17 +94,10 @@
     say(en ? 'Undone. You are back where you were.' : 'Poništeno. Sve je kao pre vraćanja.', 'cheer');
     $('restore').focus();
   });
-  // Strelice za red sa igrama i za Steam okvire (miš nema vodoravno pomeranje).
+  // Strelice za red sa igrama (miš nema vodoravno pomeranje).
   document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
     const el = $(b.dataset.scroll);
     el.scrollBy({ left: Number(b.dataset.dir) * el.clientWidth * 0.8, behavior: 'smooth' });
-  }));
-  // Klik na karikaturu bira igru u prikazu.
-  document.querySelectorAll('.wall button').forEach((b, i) => b.addEventListener('click', () => {
-    $('games').children[i].click();
-    const row = $('games'), card = row.children[i];
-    row.scrollTo({ left: card.offsetLeft - row.firstElementChild.offsetLeft });
-    $('demo').scrollIntoView();
   }));
   draw();
 }

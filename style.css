@@ -54,13 +54,12 @@ figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
 .row [aria-pressed=true] img{outline:4px solid #fff}.row button:hover img{filter:brightness(1.12)}
 .row b{font-size:16px;font-weight:600;line-height:1.3}.row small{color:var(--ok);font-size:14px}
 .cap{margin-top:14px;font-size:14px;color:var(--soft);max-width:none}
-.steam{margin-top:40px}.steam p{font-size:14px;color:var(--soft);max-width:none}
-.cards{display:flex;gap:18px;overflow-x:auto;padding:16px 0 10px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#6b4a5f transparent}.cards iframe{flex:none;width:min(460px,86vw);height:190px;border:0;color-scheme:normal}
 .bar-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.shelf .bar-h{padding-right:clamp(18px,4vw,44px)}
 .arrows{display:flex;gap:8px}.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#1b0d18cc;color:var(--ink);font:24px/1 sans-serif;cursor:pointer}.arrows button:hover{background:var(--ink);color:#1b0b16}
-.wall{padding-top:0}.wall ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px}.wall button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.wall img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:16px;transition:transform .2s,box-shadow .2s}.wall button:hover img,.wall button:focus-visible img{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 14px 30px #0009}.wall b{display:block;margin-top:8px;font-size:14px;line-height:1.3}
-@media(max-width:1100px){.wall ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.wall img{transition:none}html{scroll-behavior:auto}}
+.wall{padding-top:0}.wall ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}.wall li{display:grid;gap:8px;align-content:start}.wall iframe{width:100%;height:190px;border:0;color-scheme:normal}.wall li>a{font-weight:600;justify-self:start}
+.wall .own{display:flex;gap:16px;height:190px;align-items:center;background:#1b0d18;border-radius:4px;padding:14px}.wall .own img{height:100%;width:auto;border-radius:10px}.wall .own b{display:block;font-size:20px}.wall .note{margin-top:28px;font-size:14px;color:var(--soft);max-width:none}
+@media(max-width:900px){.wall ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,52px)}.head p{color:var(--soft);font-size:19px}
 .steps{background:linear-gradient(#123039,#1d5f5d)}.steps p,.steps .head p{color:#d8efe8}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
@@ -97,6 +96,6 @@ mark{background:var(--star);color:#241000;padding:1px 6px;border-radius:5px}
 .pills{order:3;width:100%;margin:0}.pills a{flex:auto;justify-content:center}.lang{margin-left:auto}}
 @media(max-width:560px){.plan .safe{top:8px}.hero .phone{display:block}.pills{gap:6px}.pills a{padding:4px 10px 4px 5px;gap:7px;font-size:15px}.pills svg{width:28px;height:28px;padding:5px;border-radius:8px}.hero .cta .btn,.now .cta .btn{flex:1 1 auto;justify-content:center}
 .app{grid-template-columns:minmax(0,1fr)}.now .cta{width:100%;gap:8px}.now .cta .btn{padding-inline:14px}.pal{position:absolute;top:10px;right:14px;width:50px;margin:0}.now h2{padding-right:0}.app .back{width:100%;height:62%;-webkit-mask-image:none;mask-image:none}.app::before{background:linear-gradient(#12070f99,#12070fd9 25%,#12070fd1 50%,#12070f 64%)}.toast{width:100%}.row{gap:14px}.row button{flex-basis:124px}
-.wall ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.arrows{display:none}.space ul{grid-template-columns:minmax(0,1fr)}.cast ul{grid-template-columns:repeat(4,minmax(0,1fr))}.plan .btn{align-self:stretch;justify-content:center}footer .links{display:grid}}
+.arrows{display:none}.space ul{grid-template-columns:minmax(0,1fr)}.cast ul{grid-template-columns:repeat(4,minmax(0,1fr))}.plan .btn{align-self:stretch;justify-content:center}footer .links{display:grid}}
 @media(max-width:350px){.pills svg{display:none}.pills a{padding-left:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
