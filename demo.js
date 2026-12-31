@@ -5,22 +5,11 @@
   const $ = id => document.getElementById(id);
   // Veličine u GB, pre i posle sabijanja LZX: baza programa CompactGUI, decembar 2026.
   const games = [
-    { name: 'Hollow Knight', img: 'hollow-knight', steam: 367520, wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
-    { name: 'GTA V', img: 'gta-v', steam: 3240220, wall: 'crvena', copies: 4 },
-    { name: 'Minecraft', img: 'minecraft', wall: 'tirkizna', copies: 9 },
-    { name: 'The Witcher 3', img: 'witcher-3', steam: 292030, wall: 'crvena', copies: 5, size: 60.552, archive: 57.818 },
-    { name: 'Red Dead Redemption 2', img: 'red-dead-2', steam: 1174180, wall: 'crvena', copies: 3 },
-    { name: 'Elden Ring', img: 'elden-ring', steam: 1245620, wall: 'crvena', copies: 7, size: 59.584, archive: 59.067 },
-    { name: 'Cyberpunk 2077', img: 'cyberpunk-2077', steam: 1091500, wall: 'ljubicasta', copies: 6 },
-    { name: 'Skyrim', img: 'skyrim', steam: 489830, wall: 'ljubicasta', copies: 5, size: 23.84, archive: 18.875 },
-    { name: 'Baldur’s Gate 3', img: 'baldurs-gate-3', steam: 1086940, wall: 'crvena', copies: 6, size: 156.535, archive: 138.584 },
-    { name: 'The Sims 4', img: 'sims-4', steam: 1222670, wall: 'tirkizna', copies: 2 },
-    { name: 'Stardew Valley', img: 'stardew-valley', steam: 413150, wall: 'tirkizna', copies: 4, size: 0.847, archive: 0.611 },
-    { name: 'God of War', img: 'god-of-war', steam: 1593500, wall: 'tirkizna', copies: 2 },
-    { name: 'Hogwarts Legacy', img: 'hogwarts-legacy', steam: 990080, wall: 'ljubicasta', copies: 3 },
-    { name: 'Terraria', img: 'terraria', steam: 105600, wall: 'tirkizna', copies: 8 },
-    { name: 'Subnautica', img: 'subnautica', steam: 264710, wall: 'tirkizna', copies: 2, size: 7.099, archive: 3.807 },
-    { name: 'Valheim', img: 'valheim', steam: 892970, wall: 'tirkizna', copies: 1, size: 1.847, archive: 1.364 },
+    { name: 'Hollow Knight', img: 'hollow-knight', wall: 'ljubicasta', copies: 3, size: 7.129, archive: 1.383 },
+    { name: 'ARK: Survival Evolved', img: 'ark', wall: 'crvena', copies: 5, size: 280.538, archive: 104.015 },
+    { name: 'Phasmophobia', img: 'phasmophobia', wall: 'tirkizna', copies: 2, size: 32.492, archive: 14.45 },
+    { name: 'Cities: Skylines', img: 'cities-skylines', wall: 'ljubicasta', copies: 4, size: 16.539, archive: 7.436 },
+    { name: 'Satisfactory', img: 'satisfactory', wall: 'crvena', copies: 6, size: 27.332, archive: 13.145 },
   ].map(g => ({ ...g, packed: false, when: en ? 'today at 00:43' : 'danas u 00:43' }));
   let current = games[0];
 
@@ -41,8 +30,8 @@
   function draw() {
     const g = current;
     $('back').src = `${img}banka-${g.wall}.png`;
-    $('space').hidden = $('pack').hidden = !g.size;
-    if (g.size) $('space').textContent = g.packed
+    $('size').hidden = $('pack').hidden = !g.size;
+    if (g.size) $('size').textContent = g.packed
       ? (en ? `Packed: ≈ ${size(g.archive)} instead of ${size(g.size)}.` : `Spakovana: ≈ ${size(g.archive)} umesto ${size(g.size)}.`)
       : (en ? `The game takes ${size(g.size)}. Its archive would be ≈ ${size(g.archive)}.` : `Igra zauzima ${size(g.size)}. Arhiva bi imala ≈ ${size(g.archive)}.`);
     $('pack').lastElementChild.textContent = g.packed ? (en ? 'Unpack' : 'Raspakuj') : (en ? 'Pack game' : 'Spakuj igru');
@@ -94,10 +83,5 @@
     say(en ? 'Undone. You are back where you were.' : 'Poništeno. Sve je kao pre vraćanja.', 'cheer');
     $('restore').focus();
   });
-  // Strelice za red sa igrama (miš nema vodoravno pomeranje).
-  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
-    const el = $(b.dataset.scroll);
-    el.scrollBy({ left: Number(b.dataset.dir) * el.clientWidth * 0.8, behavior: 'smooth' });
-  }));
   draw();
 }
